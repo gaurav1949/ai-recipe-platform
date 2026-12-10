@@ -74,7 +74,8 @@ Return ONLY valid JSON:
        findingImage(name)
         ])
         console.time("Postgres insert");
-        const result = await pool.query(`INSERT INTO recipes(name,description,image_url,category,cuisine,instructions,ingredients,nutrition,cook_time,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`, [name, Airesult.description, image_url.urls.regular, Airesult.category, Airesult.cuisine, JSON.stringify(Airesult.instructions), JSON.stringify(Airesult.ingredients), JSON.stringify(Airesult.nutrition), Airesult.cook_time, new Date()]);
+        const recipeImageUrl = typeof image_url === 'string' ? image_url : (image_url?.urls?.regular || "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800&auto=format&fit=crop");
+        const result = await pool.query(`INSERT INTO recipes(name,description,image_url,category,cuisine,instructions,ingredients,nutrition,cook_time,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`, [name, Airesult.description, recipeImageUrl, Airesult.category, Airesult.cuisine, JSON.stringify(Airesult.instructions), JSON.stringify(Airesult.ingredients), JSON.stringify(Airesult.nutrition), Airesult.cook_time, new Date()]);
 
         res.status(201).json({ success: true, message: "Recipe created successfully!", recipes: result.rows[0] });
         console.timeEnd("Postgres insert");
