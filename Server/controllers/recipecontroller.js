@@ -1,7 +1,7 @@
 import { pool } from "../db/pool.js"
 import { callGemini } from "../services/ai-service.js";
 import { findingImage } from "../services/ai-image.js";
-import { supabase } from "../Storage/supabase.js";
+
 
 export const getRecipes = async (req, res) => {
     try {
